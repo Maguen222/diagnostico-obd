@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diagnóstico OBD-II</title>
+</head>
+<body>
+
+<h1>Diagnóstico de Vehículos</h1>
+
+<input type="text" id="codigo" placeholder="Ingrese código">
+<button onclick="buscar()">Buscar</button>
+
+<p id="resultado"></p>
+
+<script>
+const codigos = {
+    "P0301": "Fallo de encendido cilindro 1",
+    "P0171": "Mezcla pobre banco 1",
+    "P0420": "Baja eficiencia del catalizador"
+};
+
+function buscar() {
+    let codigo = document.getElementById("codigo").value.toUpperCase();
+    document.getElementById("resultado").innerHTML =
+        codigos[codigo] || "Código no encontrado";
+}
+</script>
+
+</body>
+</html>
